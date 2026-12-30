@@ -150,18 +150,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     borderRadius: BorderRadius.circular(48),
                   ),
                 ),
-                Transform.rotate(
-                  angle: -0.12,
-                  child: _noteShape(slide.colors[0], -46, -34),
-                ),
-                Transform.rotate(
-                  angle: 0.08,
-                  child: _noteShape(slide.colors[1], 22, 26),
-                ),
-                Transform.rotate(
-                  angle: -0.03,
-                  child: _noteShape(slide.colors[2], -8, -4),
-                ),
+                _noteShape(slide.colors[0], -46, -34, -0.12),
+                _noteShape(slide.colors[1], 22, 26, 0.08),
+                _noteShape(slide.colors[2], -8, -4, -0.03),
                 Icon(
                   _index == 2 ? Icons.auto_awesome : Icons.edit_note,
                   size: 46,
@@ -190,23 +181,28 @@ class _OnboardingPageState extends State<OnboardingPage> {
     );
   }
 
-  Widget _noteShape(Color color, double dx, double dy) {
+  /// 注意：Positioned 必须是 Stack 的直接子节点，旋转要放在 Positioned 里面，
+  /// 否则会触发 "Incorrect use of ParentDataWidget" 并显示灰块。
+  Widget _noteShape(Color color, double dx, double dy, double angle) {
     return Positioned(
       left: 120 + dx,
       top: 120 + dy,
-      child: Container(
-        width: 96,
-        height: 96,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
+      child: Transform.rotate(
+        angle: angle,
+        child: Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.06),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
         ),
       ),
     );

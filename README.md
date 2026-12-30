@@ -27,9 +27,31 @@
 | 外观 | 浅色 / 深色 / 跟随系统三档主题 |
 | 数据 | 全部便签存本地 SQLite；支持导出 / 导入 JSON（带 schema 版本号） |
 
-## 截图
+## 实际运行截图
 
-> 开发中的界面截图放在 `docs/` 下（如 `docs/home.png`）；没有放图时可在真机安装后自行截图补充。
+> 均取自 Android 模拟器（Medium Phone · Android 13 / API 33）上安装 v1.0.0 APK 的真实运行画面。
+
+| 引导页（三屏可滑） | 首页 · 便签墙 | 编辑页 · 自动保存 |
+|---|---|---|
+| ![引导页](docs/screenshots/onboarding.png) | ![首页](docs/screenshots/home.png) | ![编辑页](docs/screenshots/editor.png) |
+| **AI 助手（四个动作）** | **无 Key：本地规则生成摘要** | **详情页（原文 / 译文）** |
+| ![AI 助手](docs/screenshots/ai_assistant.png) | ![本地规则摘要](docs/screenshots/ai_local_result.png) | ![详情页](docs/screenshots/detail.png) |
+| **搜索（命中高亮）** | **设置（模型 / 主题 / 语言 / 数据）** | **越南语界面 Tiếng Việt** |
+| ![搜索](docs/screenshots/search.png) | ![设置](docs/screenshots/settings.png) | ![越南语首页](docs/screenshots/home_vi.png) |
+
+深色模式首页：
+
+![深色模式](docs/screenshots/home_dark.png)
+
+## 测试
+
+```bash
+flutter analyze   # No issues found!
+flutter test      # 14 个测试全部通过
+```
+
+`test/widget_test.dart`：标签拆分、Note map 往返、空标题预览回退 3 个模型测试；
+`test/logic_test.dart`：本地降级规则（摘要 / 标签 / 改写 / 待办）、Prompt 模板（摘要与翻译目标语言）、三语文案、便签颜色回退、Note 缺字段容错、NoteTranslation 读写、AiResult 成功判定与来源标注，共 11 个测试。
 
 ## 技术栈与结构
 
