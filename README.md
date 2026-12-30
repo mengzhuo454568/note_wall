@@ -1,0 +1,82 @@
+# NoteWall · AI 便签墙
+
+> 把想法，贴成一墙。本地优先的 Android 便签应用，加一层可降级的 AI 助手，支持简体中文 / English / Tiếng Việt 三语界面。
+
+移动应用开发 · 期末大作业（Flutter 3.x + SQLite）
+
+## 下载安装
+
+- **直接下载**：到本仓库右侧的 [Releases](../../releases/latest) 页面，下载最新的 `NoteWall-v1.0.0.apk`，在手机上打开并允许「安装未知来源应用」即可安装。
+- **扫码下载**：用手机浏览器或相机扫下面的二维码（二维码指向 Release 里的 APK 直链）：
+
+  ![扫码下载 NoteWall](./docs/download-qr.png)
+
+- 支持 Android 7.0（API 24）及以上；APK 内含 arm64-v8a / armeabi-v7a / x86_64 三种架构，约 51 MB。
+
+## 功能
+
+| 模块 | 说明 |
+|---|---|
+| 便签 | 新建 / 编辑 / 删除 / 复制；6 种底色、标签、置顶；两列瀑布式便签墙；按标签筛选；最近修改排序 |
+| 自动保存 | 编辑页 300ms 防抖自动保存，写库成功后才更新状态提示 |
+| 搜索 | 标题与正文同时匹配，命中词高亮，结果按最近修改倒序 |
+| AI 助手 | 生成摘要（≤60 字）/ 自动打标签 / 改写更书面 / 提取待办 / 翻译 |
+| 可降级 AI | 有 Key 走 OpenAI 兼容的 `/chat/completions` 接口（15s 超时）；无 Key 时摘要、标签、改写、待办走本地规则，界面明确标注「本地规则」；翻译需要联网，不伪造结果 |
+| 隐私 | AI 结果只填进编辑框，用户点「保存」后才落库；API Key 只保存在本机 SharedPreferences，不随仓库提交 |
+| 三语 | 简体中文 / English / Tiếng Việt，跟随系统或手动切换；越南语增加行高、按钮不定死宽度防止截断 |
+| 外观 | 浅色 / 深色 / 跟随系统三档主题 |
+| 数据 | 全部便签存本地 SQLite；支持导出 / 导入 JSON（带 schema 版本号） |
+
+## 截图
+
+> 开发中的界面截图放在 `docs/` 下（如 `docs/home.png`）；没有放图时可在真机安装后自行截图补充。
+
+## 技术栈与结构
+
+- Flutter 3.x（Dart 3）、Material 3
+- `sqflite` 本地数据库；`shared_preferences` 保存主题 / 语言 / 模型配置
+- `http` 调用 OpenAI 兼容接口；`file_picker`、`path_provider` 负责导入导出
+- `flutter_localizations` + 手写三语资源（中文 / 英文 / 越南语）
+- 命名路由 + `arguments` 传参；`AppState`（ChangeNotifier）做主题、语言等全局状态
+
+```
+lib/
+├─ main.dart                 应用入口：路由表、三语 Locale、主题
+├─ app_state.dart            全局状态（主题模式、语言、引导是否完成）
+├─ routes.dart               路由名常量
+├─ models/                   Note、AiResult 等数据模型
+├─ data/                     NoteRepository（sqflite CRUD/搜索）、SettingsStore（sp）
+├─ services/                 AiService、ChatClient、PromptFactory、本地规则
+├─ pages/                    onboarding / home / editor / detail / search / settings
+├─ widgets/                  便签卡片、AI 面板、空状态等
+├─ l10n/strings.dart         中 / 英 / 越三语文案
+└─ theme/app_theme.dart      浅色与深色主题
+```
+
+## 本地运行
+
+环境：Flutter 3.47+（Dart 3.13+）、Android SDK（API 36 build-tools）。
+
+```bash
+flutter pub get
+flutter run -d <你的安卓设备或模拟器>
+```
+
+### 重新打包 APK
+
+```bash
+flutter build apk --release
+# 产物：build/app/outputs/flutter-apk/app-release.apk
+```
+
+说明：课程演示版使用 Android 默认 debug 签名（`signingConfigs.debug`），可直接安装；如需上架应用商店，请替换为自己的 keystore 并修改 `android/app/build.gradle.kts`。包名 `com.example.note_wall`，版本 1.0.0（versionCode 1）。
+
+## 配置 AI（可选）
+
+应用内「设置 → 模型与密钥」可填写：
+
+- 接口地址（默认 `https://api.openai.com/v1`，可换成任意 OpenAI 兼容服务）
+- API Key
+- 模型 ID（默认 `gpt-4o-mini`）
+
+不填 Key 也能正常使用便签的全部功能，AI 面板会改用本地规则并在结果上标注「本地规则」。
