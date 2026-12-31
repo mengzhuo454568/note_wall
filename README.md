@@ -6,10 +6,12 @@
 
 ## 下载安装
 
-- **直接下载**：到本仓库右侧的 [Releases](../../releases/latest) 页面，下载最新的 `NoteWall-v1.0.0.apk`，在手机上打开并允许「安装未知来源应用」即可安装。
+- **直接下载**：[Release v1.0.0 页面](https://github.com/mengzhuo454568/note_wall/releases/tag/v1.0.0) 的 Assets 里下载 `NoteWall-v1.0.0.apk`，或直接点 [APK 直链](https://github.com/mengzhuo454568/note_wall/releases/download/v1.0.0/NoteWall-v1.0.0.apk)。手机上打开并允许「安装未知来源应用」即可安装。
 - **扫码下载**：用手机浏览器或相机扫下面的二维码（二维码指向 Release 里的 APK 直链）：
 
   ![扫码下载 NoteWall](./docs/download-qr.png)
+
+  > 国内网络访问 GitHub 可能较慢，可等几秒或换手机浏览器重试；实在打不开时改用电脑下载 APK 再传到手机。
 
 - 支持 Android 7.0（API 24）及以上；APK 内含 arm64-v8a / armeabi-v7a / x86_64 三种架构，约 51 MB。
 
